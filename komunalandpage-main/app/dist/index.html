@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Komuna - Estudio de Diseño</title>
+    <script type="module" crossorigin src="./assets/index-COygHlXk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-KdPXV2L8.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Reemplazar logos con el nuevo
+      (function() {
+        const replaceLogos = function() {
+          // Reemplazar SOLO el logo en el header/nav (barra de navegación fija)
+          const nav = document.querySelector('nav.fixed');
+          if (nav) {
+            const navLogoLink = nav.querySelector('a[href="#hero"]');
+            if (navLogoLink) {
+              navLogoLink.innerHTML = '<img src="/logo-komuna.png" alt="Komuna Creativa" style="height:40px;width:auto;object-fit:contain;">';
+            }
+          }
+          
+          // Reemplazar logo en el footer
+          const footer = document.querySelector('footer');
+          if (footer) {
+            const footerLogoContainers = footer.querySelectorAll('.flex.items-center');
+            footerLogoContainers.forEach(function(container) {
+              if (container.querySelector('div.w-10.h-10') || container.querySelector('span.text-xl')) {
+                container.innerHTML = '<img src="/logo-komuna.png" alt="Komuna Creativa" style="height:40px;width:auto;object-fit:contain;">';
+              }
+            });
+          }
+        };
+        // Intentar reemplazar inmediatamente y también después de que React renderice
+        replaceLogos();
+        setTimeout(replaceLogos, 100);
+        setTimeout(replaceLogos, 500);
+        setTimeout(replaceLogos, 1000);
+        setTimeout(replaceLogos, 2000);
+      })();
+    </script>
+  </body>
+</html>
